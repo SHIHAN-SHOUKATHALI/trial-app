@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+.login-wrapper {
+  height: 100vh;
+  background-color: #313338;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background-color: #2b2d31;
+  padding: 32px;
+  width: 420px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b5bac1;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.login-card label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b5bac1;
+  margin-top: 14px;
+  display: block;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+  background-color: #1e1f22;
+  color: #fff;
+  font-size: 14px;
+}
+
+.login-card input:focus {
+  outline: 1px solid #5865f2;
+}
+
+.forgot {
+  color: #00a8fc;
+  font-size: 12px;
+  margin-top: 8px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #5865f2;
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background-color: #4752c4;
+}
+
+.register-text {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #b5bac1;
+}
+
+.register-text span {
+  color: #00a8fc;
+  cursor: pointer;
+}
+
+.register-text span:hover {
+  text-decoration: underline;
+}
