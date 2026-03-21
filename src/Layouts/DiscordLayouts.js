@@ -15,7 +15,7 @@ export default function DiscordLayout({
   children,
 }) {
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#1e1f22]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#0f0f0f]">
       
       {/* LEFT SIDEBAR */}
       <Sidebar

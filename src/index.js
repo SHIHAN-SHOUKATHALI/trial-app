@@ -3,12 +3,25 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import { BrowserRouter} from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
+import { ToastProvider } from './Pages/Toast';
+
+// Polyfills for Webpack 5 / CRA 5
+import { Buffer } from 'buffer';
+window.global = window;
+window.Buffer = Buffer;
+window.process = {
+  env: { NODE_ENV: 'development' },
+  nextTick: (fn) => setTimeout(fn, 0),
+  browser: true
+};
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <BrowserRouter>
-    <App />
+    <ToastProvider>
+      <App />
+    </ToastProvider>
   </BrowserRouter>
 );
 

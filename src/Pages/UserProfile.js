@@ -11,7 +11,7 @@ export default function UserProfile() {
 
   return (
     <div className="w-80 bg-[#2b2d31] rounded-md overflow-hidden">
-      <div className="bg-[#5865f2] h-20"></div>
+      <div className="bg-red-600 h-20"></div>
 
       <div className="p-4 -mt-10">
         <div className="w-20 h-20 rounded-full bg-[#36393f] overflow-hidden border-4 border-[#2b2d31]">

@@ -33,7 +33,9 @@ export default function AddCommentInput({
 
   return (
     <input
-      className="w-full mt-2 p-2 bg-[#40444b] rounded"
+      id={`comment-text-${post.id}`}
+      name="commentText"
+      className="w-full mt-2 p-2 bg-[#2a2a2a] rounded text-white border border-red-600/20 placeholder-gray-500"
       placeholder="Add a comment..."
       value={text}
       onChange={(e) => setText(e.target.value)}

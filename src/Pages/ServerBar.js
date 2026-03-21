@@ -44,7 +44,7 @@ export default function Sidebar({
       {/* SIDEBAR */}
       {/* ========================= */}
       <div
-        className={`relative w-20 ${theme?.sidebar || "bg-[#202225]"} 
+        className={`relative w-20 ${theme?.sidebar || "bg-[#0f0f0f]"} 
         flex flex-col items-center py-3 gap-3 h-screen`}
       >
         {/* ========================= */}
@@ -58,8 +58,8 @@ export default function Sidebar({
               flex items-center justify-center overflow-hidden transition-all
               ${
                 activeServer?.id === server.id
-                  ? "ring-2 ring-white bg-[#5865f2]"
-                  : "bg-[#313338] hover:rounded-2xl"
+                  ? "ring-2 ring-red-500 bg-red-600"
+                  : "bg-[#2a2a2a] hover:rounded-2xl hover:bg-red-700/50"
               }`}
               title={server.name}
             >
@@ -91,9 +91,9 @@ export default function Sidebar({
         {/* CREATE SERVER */}
         <button
           onClick={() => setShowCreateModal(true)}
-          className="w-12 h-12 bg-[#313338] rounded-full 
-          flex items-center justify-center text-green-400 
-          hover:bg-green-500 hover:text-white transition"
+          className="w-12 h-12 bg-[#2a2a2a] rounded-full 
+          flex items-center justify-center text-red-500 
+          hover:bg-red-600 hover:text-white transition"
           title="Create Server"
         >
           <Plus />
@@ -103,8 +103,8 @@ export default function Sidebar({
         <button
           onClick={() => setShowInviteModal(true)}
           className="w-12 h-12 bg-[#313338] rounded-full 
-          flex items-center justify-center text-indigo-400 
-          hover:bg-indigo-500 hover:text-white transition"
+          flex items-center justify-center text-red-500 
+          hover:bg-red-600 hover:text-white transition"
           title="Join / Invite"
         >
           +
@@ -123,8 +123,8 @@ export default function Sidebar({
           {/* PROFILE */}
           <button
             onClick={() => navigate("/profile")}
-            className="relative w-12 h-12 bg-[#313338] rounded-full 
-            flex items-center justify-center hover:bg-[#40444b] transition"
+            className="relative w-12 h-12 bg-[#2a2a2a] rounded-full 
+            flex items-center justify-center hover:bg-red-600/30 transition"
           >
             {userProfile?.avatar ? (
               <img
@@ -137,7 +137,7 @@ export default function Sidebar({
             )}
             <span
               className={`absolute bottom-1 right-1 w-3 h-3 rounded-full 
-              border-2 border-[#202225]
+              border-2 border-[#0f0f0f]
               ${statusColor[userProfile?.status || "online"]}`}
             />
           </button>
@@ -145,9 +145,9 @@ export default function Sidebar({
           {/* SETTINGS */}
           <button
             onClick={() => setShowSettings((p) => !p)}
-            className="w-12 h-12 bg-[#313338] rounded-full 
+            className="w-12 h-12 bg-[#2a2a2a] rounded-full 
             flex items-center justify-center text-gray-400 
-            hover:text-white hover:bg-[#40444b] transition"
+            hover:text-red-500 hover:bg-red-600/20 transition"
           >
             <Settings size={20} />
           </button>
@@ -187,13 +187,13 @@ export default function Sidebar({
       {/* SETTINGS POPOVER */}
       {showSettings && (
         <div className="fixed bottom-24 left-24 w-64 
-        bg-[#2f3136] p-4 rounded-lg shadow-xl z-50">
+        bg-[#1a1a1a] p-4 rounded-lg shadow-xl z-50 border border-red-600/30">
           <h2 className="font-semibold text-white text-lg mb-3">
             Settings
           </h2>
           <button
             className="w-full flex items-center gap-2 text-gray-300 
-            hover:text-white py-2 px-2 rounded hover:bg-[#40444b]"
+            hover:text-white py-2 px-2 rounded hover:bg-red-900/20"
             onClick={() => {
               setShowAbout(true);
               setShowSettings(false);
@@ -203,7 +203,7 @@ export default function Sidebar({
           </button>
           <button
             className="w-full text-left text-gray-300 
-            hover:text-white py-2 px-2 rounded hover:bg-[#40444b] mt-2"
+            hover:text-white py-2 px-2 rounded hover:bg-red-900/20 mt-2"
             onClick={() => setShowSettings(false)}
           >
             Close
@@ -214,7 +214,7 @@ export default function Sidebar({
       {/* ABOUT MODAL */}
       {showAbout && (
         <div className="fixed bottom-24 left-24 w-72 
-        bg-[#2f3136] p-4 rounded-lg shadow-xl z-50">
+        bg-[#1a1a1a] p-4 rounded-lg shadow-xl z-50 border border-red-600/30">
           <h2 className="text-white font-bold text-lg mb-2">
             About This App
           </h2>
@@ -226,7 +226,7 @@ export default function Sidebar({
           </p>
           <button
             className="mt-4 w-full text-gray-300 
-            hover:text-white py-2 rounded hover:bg-[#40444b]"
+            hover:text-white py-2 rounded hover:bg-red-900/20"
             onClick={() => setShowAbout(false)}
           >
             Close

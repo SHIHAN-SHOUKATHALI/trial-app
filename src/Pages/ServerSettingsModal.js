@@ -1,16 +1,23 @@
 import { useState } from "react";
-import { X, Upload, Plus } from "lucide-react";
+import { X, Upload, Plus, Copy, Check, Shield } from "lucide-react";
+import RolesModal from "./RolesModal";
 
 export default function ServerSettingsModal({
   server,
   onClose,
   onSave,
   onDelete,
+  onLeave,
+  userProfile,
   generateInvite, // function passed from App.js to create invite
 }) {
   const [name, setName] = useState(server.name);
   const [icon, setIcon] = useState(server.icon || "");
   const [invites, setInvites] = useState(server.invites || []);
+  const [copiedIndex, setCopiedIndex] = useState(null);
+  const [showRoles, setShowRoles] = useState(false);
+
+  const isOwner = String(server.owner?._id || server.owner) === String(userProfile?._id || userProfile?.id);
 
   /* ========================= */
   /* ICON UPLOAD */
@@ -38,7 +45,17 @@ export default function ServerSettingsModal({
   /* ========================= */
   const handleDelete = () => {
     if (window.confirm(`Delete "${server.name}"? This action cannot be undone.`)) {
-      onDelete(server.id);
+      onDelete(server._id || server.id);
+      onClose();
+    }
+  };
+
+  /* ========================= */
+  /* LEAVE SERVER */
+  /* ========================= */
+  const handleLeave = () => {
+    if (window.confirm(`Leave "${server.name}"?`)) {
+      onLeave(server._id || server.id);
       onClose();
     }
   };
@@ -47,9 +64,18 @@ export default function ServerSettingsModal({
   /* GENERATE INVITE LINK */
   /* ========================= */
   const handleGenerateInvite = () => {
-    const link = generateInvite(server.id); // returns new link
+    const link = generateInvite(server._id || server.id); // returns new link
     const newInvite = { link, expiration: new Date(Date.now() + 24 * 3600 * 1000) };
     setInvites((prev) => [...prev, newInvite]);
+  };
+
+  /* ========================= */
+  /* COPY INVITE LINK */
+  /* ========================= */
+  const handleCopyLink = (link, idx) => {
+    navigator.clipboard.writeText(link);
+    setCopiedIndex(idx);
+    setTimeout(() => setCopiedIndex(null), 2000);
   };
 
   return (
@@ -69,34 +95,39 @@ export default function ServerSettingsModal({
 
         {/* SERVER ICON */}
         <div className="flex justify-center mb-4">
-          <label className="w-20 h-20 rounded-full bg-[#1e1f22] flex items-center justify-center cursor-pointer overflow-hidden">
+          <label htmlFor="server-settings-icon" className="w-20 h-20 rounded-full bg-[#1e1f22] flex items-center justify-center cursor-pointer overflow-hidden">
             {icon ? (
               <img src={icon} alt="icon" className="w-full h-full object-cover" />
             ) : (
               <Upload size={20} className="text-gray-400" />
             )}
-            <input hidden type="file" onChange={handleIconUpload} />
+            <input id="server-settings-icon" name="serverSettingsIcon" hidden type="file" onChange={handleIconUpload} />
           </label>
         </div>
 
         {/* SERVER NAME */}
-        <label className="text-xs text-gray-400 font-semibold">SERVER NAME</label>
+        <label htmlFor="server-settings-name" className="text-xs text-gray-400 font-semibold">SERVER NAME</label>
         <input
+          id="server-settings-name"
+          name="serverSettingsName"
           className="w-full bg-[#1e1f22] p-2 rounded mt-1 mb-4 text-white focus:outline-none"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          disabled={!isOwner}
         />
 
         {/* INVITE LINKS */}
         <div className="mb-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-gray-400 font-semibold">INVITE LINKS</span>
-            <button
-              onClick={handleGenerateInvite}
-              className="flex items-center gap-1 text-green-400 text-xs hover:text-green-300"
-            >
-              <Plus size={14} /> Create
-            </button>
+            {isOwner && (
+              <button
+                onClick={handleGenerateInvite}
+                className="flex items-center gap-1 text-green-400 text-xs hover:text-green-300"
+              >
+                <Plus size={14} /> Create
+              </button>
+            )}
           </div>
           <div className="max-h-32 overflow-y-auto">
             {invites.length === 0 && (
@@ -107,8 +138,19 @@ export default function ServerSettingsModal({
                 key={idx}
                 className="flex items-center justify-between mb-1 text-xs bg-[#1e1f22] p-2 rounded"
               >
-                <span className="truncate">{i.link}</span>
-                <span className="text-gray-400 ml-2 text-[10px]">
+                <span className="truncate flex-1">{i.link}</span>
+                <button
+                  onClick={() => handleCopyLink(i.link, idx)}
+                  className="ml-2 text-gray-400 hover:text-white transition"
+                  title="Copy invite link"
+                >
+                  {copiedIndex === idx ? (
+                    <Check size={14} className="text-green-400" />
+                  ) : (
+                    <Copy size={14} />
+                  )}
+                </button>
+                <span className="text-gray-400 ml-2 text-[10px] whitespace-nowrap">
                   Exp: {new Date(i.expiration).toLocaleString()}
                 </span>
               </div>
@@ -116,21 +158,42 @@ export default function ServerSettingsModal({
           </div>
         </div>
 
+        {/* OPEN ROLES SETTINGS */}
+        {isOwner && (
+          <button
+            onClick={() => setShowRoles(true)}
+            className="w-full flex items-center justify-center gap-2 bg-indigo-600/20 text-indigo-400 py-2 rounded mb-4 hover:bg-indigo-600/40 transition border border-indigo-500/30"
+          >
+            <Shield size={16} /> Roles & Permissions
+          </button>
+        )}
+
         {/* SAVE BUTTON */}
+        {isOwner && (
+          <button
+            onClick={handleSave}
+            className="w-full bg-red-600 py-2 rounded mb-3 hover:bg-red-700 transition text-white"
+          >
+            Save Changes
+          </button>
+        )}
+
+        {/* DELETE / LEAVE SERVER BUTTON */}
         <button
-          onClick={handleSave}
-          className="w-full bg-[#5865f2] py-2 rounded mb-3 hover:bg-[#4752c4] transition"
+          onClick={isOwner ? handleDelete : handleLeave}
+          className="w-full bg-[#1e1f22] text-red-500 py-2 rounded hover:bg-red-900/40 hover:text-red-400 transition"
         >
-          Save Changes
+          {isOwner ? "Delete Server" : "Leave Server"}
         </button>
 
-        {/* DELETE SERVER */}
-        <button
-          onClick={handleDelete}
-          className="w-full bg-red-600 py-2 rounded hover:bg-red-700 transition"
-        >
-          Delete Server
-        </button>
+        {showRoles && (
+          <RolesModal
+            server={server}
+            userProfile={userProfile}
+            onClose={() => setShowRoles(false)}
+            onServerUpdate={(updates) => onSave({ ...server, ...updates })}
+          />
+        )}
       </div>
     </div>
   );

@@ -42,27 +42,27 @@ export default function BotBuilder({ channels }) {
         placeholder="Trigger (e.g. !help)"
         value={trigger}
         onChange={(e) => setTrigger(e.target.value)}
-        className="w-full p-2 mb-2 bg-[#40444b] rounded"
+        className="w-full p-2 mb-2 bg-[#2a2a2a] rounded text-white border border-red-600/20 placeholder-gray-500"
       />
 
       <textarea
         placeholder="Bot reply message (e.g. Hello! I am your bot 🤖)"
         value={response}
         onChange={(e) => setResponse(e.target.value)}
-        className="w-full p-2 mb-2 bg-[#40444b] rounded"
+        className="w-full p-2 mb-2 bg-[#2a2a2a] rounded text-white border border-red-600/20 placeholder-gray-500"
       />
 
       <input
         placeholder="Bot Name (e.g. HelperBot)"
         value={botName}
         onChange={(e) => setBotName(e.target.value)}
-        className="w-full p-2 mb-2 bg-[#40444b] rounded"
+        className="w-full p-2 mb-2 bg-[#2a2a2a] rounded text-white border border-red-600/20 placeholder-gray-500"
       />
 
       <select
         value={channelId}
         onChange={(e) => setChannelId(e.target.value)}
-        className="w-full p-2 mb-2 bg-[#40444b] rounded"
+        className="w-full p-2 mb-2 bg-[#2a2a2a] rounded text-white border border-red-600/20"
       >
         <option value="">Select Channel</option>
         {channels.map((c) => (
@@ -74,7 +74,7 @@ export default function BotBuilder({ channels }) {
 
       <button
         onClick={createRule} // ✅ Just call the function
-        className="w-full bg-indigo-600 hover:bg-indigo-700 py-2 rounded"
+        className="w-full bg-red-600 hover:bg-red-700 py-2 rounded text-white font-semibold transition"
       >
         Create Bot Rule
       </button>

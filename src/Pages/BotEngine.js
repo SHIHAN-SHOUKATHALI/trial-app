@@ -10,19 +10,11 @@ export function runBotEngine({
   botRules.forEach((rule) => {
     if (
       rule.trigger === message.text &&
-      rule.channelId === channel.id
+      (rule.channelId === channel._id || rule.channelId === channel.id)
     ) {
-      sendMessage({
-        id: Date.now() + 1,
-        user: rule.botName || "Bot",
-        text: rule.response,
-        time: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        isBot: true,
-        reactions: {},
-      });
+      setTimeout(() => {
+        sendMessage(rule.response);
+      }, 500);
     }
   });
 }
